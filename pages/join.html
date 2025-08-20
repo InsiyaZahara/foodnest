@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join as a Chef</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --primary:#E76F51;
+      --primary-600:#d65f44;
+      --accent:#2A9D8F;  
+      --dark:#1F2937;    
+      --muted:#6B7280;   
+      --bg:#FFF8F3;      
+      --card:#ffffff; 
+      --ring: rgba(231,111,81,.35);
+      --shadow: 0 10px 30px rgba(31,41,55,.10);
+      --radius: 18px;
+    }
+
+    *{
+      box-sizing:border-box
+    }
+    html,body{
+      height:100%
+    }
+    body{
+      margin:0;
+      font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol';
+      color:var(--dark);
+      background:#f3f4f7;
+    }
+    a{
+    color:var(--accent);
+    text-decoration:none
+  }
+    img{
+      max-width:100%;
+      display:block
+    }
+
+    .container{
+      width:min(1100px,92%);
+      margin-inline:auto
+    }
+    .grid{
+      display:grid;
+      gap:28px}
+
+    header{
+      position:sticky;
+      top:0;z-index:10;
+      background:#ffffffa6;
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid #f1eee9
+    }
+    header {
+    background-color: #9ca3ff; 
+    padding: 12px 40px;
+}
+
+header {
+   background-color: #9ca3ff; 
+   padding: 12px 40px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+
+.brand__logo img {
+  display: block;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 30px; 
+}
+
+.nav__links .btn {
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav__links .btn:hover {
+  color: #2563eb; 
+}
+
+    
+  .hero{
+    padding:60px 0 30px
+  }
+  .hero__wrap{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    align-items:center;
+    gap:40px
+  }
+  .hero__badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid #f2e8e4;
+    color:var(--primary);
+    font-weight:600
+  }
+  .title{
+    font-size:clamp(28px,4vw,44px);
+    line-height:1.15;
+    margin:14px 0
+  }
+  .subtitle{
+    color:var(--muted)
+  }
+  .hero__bullets{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:16px
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;background:#fff;
+    border:1px solid #f2e8e4;
+    padding:8px 12px;
+    border-radius:999px;
+    color:#374151
+  }
+  .hero__image{
+    position:relative
+  }
+  .hero__image img{
+    border-radius:24px;
+    box-shadow:var(--shadow)
+  }
+  .sparkle{
+    position:absolute;
+    inset:auto -12px -12px auto;
+    background:#fff;
+    border:1px solid #f2e8e4;
+    border-radius:14px;
+    padding:10px 14px;
+    box-shadow:var(--shadow);
+    display:flex;gap:10px;
+    align-items:center
+  }
+
+    section{
+      padding:32px 0
+    }
+    .section__head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px
+    }
+    .h2{
+      font-size:clamp(22px,3vw,30px);
+      margin:0}
+    .lead{
+      color:var(--muted)
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px
+    }
+    .card{
+      background:var(--card);
+      border:1px solid #f1eee9;
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow)
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:18px
+    }
+    .icon{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      border:1px solid #f2e8e4;
+      margin-bottom:10px
+    }
+
+    .form{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:14px
+    }
+    .field{
+      grid-column:span 12;
+      background:#fff;
+      border:1px solid #efe8e2;
+      border-radius:14px;
+      padding:12px 14px
+    }
+    .field label{
+      font-size:12px;
+    }
+    .input,.select,textarea{
+      width:100%;
+      border:none;
+      outline:none;
+      font:inherit;
+      color:#111
+    }
+    .input, .select{
+      height:40px
+    }
+    textarea{
+      min-height:110px;
+      resize:vertical
+    }
+    .two{
+      grid-column:span 6}
+    .three{
+      grid-column:span 4
+    }
+    .file{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;background:#fff4f0;
+      border:1px dashed var(--primary);
+      padding:12px 14px;
+      border-radius:14px
+    }
+    .hint{
+      font-size:12px;
+      color:var(--muted)
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px
+    }
+    .tag{
+      background:#eefbf9;
+      border:1px solid #d6f5ef;
+      color:#0f766e;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      display:inline-flex;
+      gap:6px;
+      align-items:center
+    }
+    .tag button{
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      line-height:1
+    }
+
+    .actions{display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:8px
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid transparent;
+      cursor:pointer;
+      font-weight:600
+    }
+    .btn--primary{
+      background:var(--primary);
+      color:#fff
+    }
+    .btn--ghost{
+      background:#fff;
+      border-color:#eee
+    }
+
+    .consent{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      font-size:14px
+    }
+    .consent input{
+      margin-top:4px
+    }
+
+    details{
+      background:#fff;
+      border:1px solid #f1eee9;
+      border-radius:14px;
+      padding:12px 14px
+    }
+    details+details{
+      margin-top:10px
+    }
+    summary{
+      cursor:pointer;
+      font-weight:600
+    }
+    details p{
+      color:#4b5563
+    }
+
+    footer{
+      padding:40px 0;
+      color:#6b7280
+    }
+
+    .fade-in{
+      opacity:0;
+      transform:translateY(12px);
+      animation:fade .6s .1s forwards
+    }
+    @keyframes fade{to{
+      opacity:1;
+      transform:none
+    }}
+
+    @media (max-width: 900px){
+      .hero__wrap{
+        grid-template-columns:1fr
+      }
+      .cards{
+        grid-template-columns:1fr
+      }
+      .two,.three{
+        grid-column:span 12
+      }
+      .sparkle{
+        right:10px;
+        bottom:-10px
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand__logo">
+          <img src="../beta/assets/img/logo.png" alt="Logo" width="40px" height="40px">
+        </div>
+      </div>
+      <nav class="nav__links">
+        <a href="/" class="btn">Home</a>
+        <a href="login.html" class="btn">Login</a>
+      </nav>
+    </div>
+  </header>  
+
+  <main>
+    <section class="hero">
+      <div class="container hero__wrap">
+        <div>
+          <span class="hero__badge fade-in">Join the Chef Network</span>
+          <h1 class="title fade-in">Cook. Earn. Shine in your city</h1>
+          <p class="subtitle fade-in">Are you a home chef or a professional cook? Get discovered by local foodies, take pre-orders, and grow your brand with Rasoi Ghar.</p>
+          <div class="hero__bullets fade-in" style="--i:3">
+            <span class="chip">No listing fee</span>
+            <span class="chip">Pre-orders & catering</span>
+            <span class="chip">City‑based discovery</span>
+            <span class="chip">Verified profiles</span>
+          </div>
+          <div class="actions fade-in" style="margin-top:16px">
+            <a href="#apply" class="btn btn--primary">Apply Now</a>
+            <a href="#faq" class="btn btn--ghost">How it works</a>
+          </div>
+        </div>
+        <div class="hero__image fade-in">
+          <img src="../beta/assets/img/Food2.jpg" alt="Chef finishing a dish" width="600px" height="400px"/>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section__head">
+          <h2 class="h2">Why cook with Foodnest?</h2>
+        </div>
+        <div class="cards">
+          <div class="card fade-in">
+            <h3>Flexible Earnings</h3>
+            <p>Set your own menu & prices. Take orders when you’re free. We support both daily tiffin and bulk catering.</p>
+          </div>
+          <div class="card fade-in" style="animation-delay:.05s">
+            <h3>Get Discovered</h3>
+            <p>Your profile appears to nearby customers searching by cuisine, diet, ratings, and delivery radius.</p>
+          </div>
+          <div class="card fade-in" style="animation-delay:.1s">
+            <h3>Chef Tools</h3>
+            <p>Order manager, WhatsApp leads, and simple analytics to track repeat customers and best‑selling items.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="how" class="h2">How it works</h2>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Create Profile</h3>
+            <p>Share your cuisine, city, photos, and price range. Upload FSSAI (optional but recommended).</p>
+          </div>
+          <div class="card">
+            <h3>Verification</h3>
+            <p>We review your details and may request a tasting video or references. Verified chefs get a badge.</p>
+          </div>
+          <div class="card">
+            <h3>Start Receiving Orders</h3>
+            <p>Customers can message on WhatsApp or place pre‑orders from your menu and schedule pickups/delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" aria-labelledby="apply-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="apply-title" class="h2">Application Form</h2>
+          <p class="lead">Fields with * are required.</p>
+        </div>
+
+        <form class="form" onsubmit="return handleSubmit(event)">
+          <div class="field two">
+            <label for="fullName">Full Name *</label>
+            <input class="input" id="fullName" name="fullName" type="text" placeholder="e.g., Insiya Zahara" required />
+          </div>
+          <div class="field two">
+            <label for="phone">Phone *</label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" minlength="10" maxlength="10" placeholder="10‑digit mobile" required />
+          </div>
+          <div class="field three">
+            <label for="whatsapp">WhatsApp</label>
+            <input class="input" id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="Same as phone or different" />
+          </div>
+          <div class="field three">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" placeholder="name@example.com" />
+          </div>
+          <div class="field three">
+            <label for="city">City *</label>
+            <input class="input" id="city" name="city" type="text" placeholder="e.g., Indore" required />
+          </div>
+
+          <div class="field two">
+            <label for="experience">Experience Level *</label>
+            <select id="experience" name="experience" class="select" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Beginner (0–1 yr)</option>
+              <option>Intermediate (1–3 yrs)</option>
+              <option>Professional (3+ yrs)</option>
+            </select>
+          </div>
+          <div class="field two">
+            <label for="service">Services Offered *</label>
+            <select id="service" name="service" class="select" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Daily Tiffin</option>
+              <option>Home Delivery</option>
+              <option>Bulk Catering</option>
+              <option>Party Orders</option>
+              <option>On‑site Cooking</option>
+            </select>
+          </div>
+
+          <div class="field" style="grid-column: span 12">
+            <label for="cuisines">Cuisine Specialities (add tags) *</label>
+            <div class="control">
+              <input class="input" id="cuisineInput" type="text" placeholder="Type a cuisine & press Enter (e.g., Biryani, Gujarati Thali, Jain)" />
+              <button class="btn btn--ghost" type="button" onclick="addCuisineTag()">Add</button>
+            </div>
+            <div id="cuisineTags" class="tags" aria-live="polite"></div>
+            <input type="hidden" id="cuisines" name="cuisines" required />
+            <p class="hint">Tip: Add 3–8 tags so customers find you easily.</p>
+          </div>
+
+          <div class="field two">
+            <label for="availability">Availability *</label>
+            <select id="availability" name="availability" class="select" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Weekdays</option>
+              <option>Weekends</option>
+              <option>All days</option>
+            </select>
+          </div>
+          <div class="field two">
+            <label for="radius">Delivery Radius (km)</label>
+            <input class="input" id="radius" name="radius" type="number" min="0" step="0.5" placeholder="e.g., 5" />
+          </div>
+
+          <div class="field three">
+            <label for="minPrice">Min Price / Plate (₹)</label>
+            <input class="input" id="minPrice" name="minPrice" type="number" min="0" step="1" placeholder="e.g., 120" />
+          </div>
+          <div class="field three">
+            <label for="maxPrice">Max Price / Plate (₹)</label>
+            <input class="input" id="maxPrice" name="maxPrice" type="number" min="0" step="1" placeholder="e.g., 600" />
+          </div>
+          <div class="field three">
+            <label for="fssai">FSSAI Registered?</label>
+            <select id="fssai" name="fssai" class="select">
+              <option value="" selected>Prefer not to say</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>In process</option>
+            </select>
+          </div>
+
+          <div class="field" style="grid-column: span 12">
+            <label for="bio">Your Food Story *</label>
+            <textarea id="bio" name="bio" maxlength="500" placeholder="Tell customers what you love to cook, signature dishes, diet options (Jain/Vegan/Gluten‑free), etc." required></textarea>
+            <div class="hint"><span id="bioCount">0</span>/500</div>
+          </div>
+          <div class="field two">
+            <label for="instagram">Instagram / Portfolio</label>
+            <input class="input" id="instagram" name="instagram" type="url" placeholder="https://instagram.com/yourhandle" />
+          </div>
+          <div class="field two">
+            <label for="youtube">YouTube / Reels</label>
+            <input class="input" id="youtube" name="youtube" type="url" placeholder="https://youtube.com/@yourchannel" />
+          </div>
+
+          <div class="field" style="grid-column: span 12">
+            <label>Photos (profile or dishes)</label>
+            <div class="file">
+              <input id="photos" name="photos" type="file" accept="image/*" multiple />
+              <span class="hint">Upload up to 5 images. JPG/PNG only.</span>
+            </div>
+            <div id="preview" class="tags" style="margin-top:12px"></div>
+          </div>
+
+          <div class="field" style="grid-column: span 12">
+            <label class="consent"><input id="agree" type="checkbox" required />
+              <span>I agree to the <a href="#">Terms</a> and allow Rasoi Ghar to contact me on WhatsApp/phone regarding my chef application.</span>
+            </label>
+          </div>
+
+          <div class="actions" style="grid-column: span 12">
+            <button type="submit" class="btn btn--primary">Submit Application</button>
+            <button type="reset" class="btn btn--ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="faq-title" class="h2">FAQs</h2>
+          <p class="lead">Quick answers for chefs</p>
+        </div>
+        <details>
+          <summary>Is there any fee to join?</summary>
+          <p>No listing fee. We may charge a small platform fee on confirmed orders to maintain the service.</p>
+        </details>
+        <details>
+          <summary>Do I need FSSAI registration?</summary>
+          <p>It’s optional to apply, but mandatory for verified badge in certain cities. We can guide you through the process.</p>
+        </details>
+        <details>
+          <summary>How do customers pay?</summary>
+          <p>Currently direct to chef via UPI/COD. In-app checkout is coming soon.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const bio = document.getElementById('bio');
+    const bioCount = document.getElementById('bioCount');
+    bio.addEventListener('input',()=> bioCount.textContent = bio.value.length);
+
+    const input = document.getElementById('cuisineInput');
+    const tagsWrap = document.getElementById('cuisineTags');
+    const hidden = document.getElementById('cuisines');
+    const tags = new Set();
+
+    function renderTags(){
+      tagsWrap.innerHTML = '';
+      tags.forEach(t=>{
+        const el = document.createElement('span');
+        el.className='tag';
+        el.innerHTML = `${t} <button type="button" aria-label="Remove ${t}">✕</button>`;
+        tagsWrap.appendChild(el);
+      })
+    }
+    el.querySelector('button').onclick=()=>{tags.delete(t);updateHidden();renderTags()};
+    function updateHidden(){hidden.value = Array.from(tags).join(',');}
+    function addCuisineTag(){
+      const val = input.value.trim();
+      if(!val) return;
+      if(tags.size >= 12){alert('Limit reached: 12 tags max');return}
+      tags.add(val);
+      input.value='';
+      updateHidden();
+       b Tags();
+    }
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCuisineTag()}});
+
+    const photos = document.getElementById('photos');
+    const preview = document.getElementById('preview');
+    photos.addEventListener('change',()=>{
+      preview.innerHTML='';
+      const files = Array.from(photos.files).slice(0,5);
+      files.forEach(f=>{
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement('img');
+          img.src = e.target.result; img.alt = f.name; img.style.height='60px'; img.style.width='60px'; img.style.objectFit='cover'; img.style.borderRadius='12px'; img.style.border='1px solid #eee';
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(f);
+      })
+    })
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      if(!form.checkValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      toast('Application submitted! Our team will contact you soon on WhatsApp/phone.');
+      form.reset();
+      tags.clear(); renderTags(); updateHidden(); bioCount.textContent='0';
+      return false;
+    }
+
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position='fixed'; t.style.bottom='24px'; t.style.right='24px';
+      t.style.background='linear-gradient(90deg, var(--primary), var(--primary-600))'; t.style.color='#fff';
+      t.style.padding='12px 16px'; t.style.borderRadius='999px'; t.style.boxShadow= 'var(--shadow)';
+      document.body.appendChild(t);
+      setTimeout(()=>{t.style.transition='opacity .5s'; t.style.opacity='0'; setTimeout(()=>t.remove(),500)}, 2200);
+    }
+  </script>
+</body>
+</html>

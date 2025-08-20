@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodnest</title>
+  <link rel="icon" href="img/logo.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+:root{
+  --bg: #f6f7fb;
+  --card-bg: #ffffff;
+  --primary: #ff6b35;
+  --primary-600: #e65325;
+  --accent: #ffb86b;
+  --muted: #6b7280;
+  --radius-md: 14px;
+  --shadow-soft: 0 6px 18px rgba(17,24,39,0.06);
+  --shadow-strong: 0 18px 50px rgba(17,24,39,0.12);
+  --max-width: 1200px;
+  --gap: 16px;
+  --transition: 220ms cubic-bezier(.2,.9,.3,1);
+}
+*{
+  box-sizing:border-box
+}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #fff);
+  color: #0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+.container{
+  max-width: 100%;   
+  width: 100%;
+}
+.topbar{
+  display:flex;
+  width:100vw;
+  box-sizing: border-box;
+  justify-content:space-between;
+  background: #aaa2f7;
+  position:relative;
+  padding:12px 16px;
+  align-items: center;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.brand img{
+  object-fit:cover;
+  width: 40px;
+  height: 40px;
+}
+.brand h1{
+  margin:0;
+  font-size:18px;
+  letter-spacing:0.2px
+}
+.actions{
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.search-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 12px rgba(2,6,23,0.04);
+  min-width:260px;
+  max-width:520px;
+}
+.search-wrap input{
+  border:0;
+  outline:0;
+  background:transparent;
+  font-size:14px;
+  color:#0f172a;
+  width:100%
+}
+.cart-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  border:0;
+  background:var(--card-bg);
+  box-shadow:var(--shadow-soft);
+  cursor:pointer;
+}
+#cartCount{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--primary),var(--primary-600));
+  color:#fff;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13px;
+  min-width:28px;
+  text-align:center;
+  transition:transform var(--transition);
+}
+@keyframes pop {
+  0%{
+     transform: scale(1); 
+  }30%{ transform: scale(1.36); 
+  }60%{ transform: scale(.92); }
+  100%{ transform: scale(1); }}
+#cartCount.bounce{ 
+  animation: pop 420ms cubic-bezier(.2,.9,.3,1); 
+}
+.filters{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:18px 0;
+}
+.category-buttons{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap}
+.btn{
+  border:0;
+  padding:8px 12px;
+  border-radius:999px;
+  background:var(--card-bg);
+  color:var(--muted);
+  cursor:pointer;
+  font-weight:600;
+  box-shadow:0 6px 12px rgba(2,6,23,0.03);
+  transition: all var(--transition);
+}
+.btn.active{
+  background: linear-gradient(90deg,var(--primary),var(--primary-600));
+  color:#fff; 
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-strong);
+}
+.checkboxes{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap}
+.checkboxes label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:999px;
+  background:var(--card-bg);
+  font-size:13px;
+  color:var(--muted);
+  cursor:pointer;
+  border:1px solid rgba(2,6,23,0.04);
+}
+
+.menu-grid{
+  display:grid;
+  gap:var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-top:12px;
+}
+@media (max-width:1100px){
+   .menu-grid{ grid-template-columns: repeat(3,1fr); } }
+@media (max-width:820px){ 
+  .menu-grid{ grid-template-columns: repeat(2,1fr); } }
+@media (max-width:520px){ 
+  .menu-grid{ grid-template-columns: 1fr; } }
+.menu-card{
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-soft);
+  min-height: 260px;
+}
+.menu-card:hover{ 
+  transform: translateY(-8px); 
+  box-shadow: 0 30px 60px rgba(2,6,23,0.08);
+ }
+.card-media{ 
+  width:100%; 
+  height:130px; 
+  overflow:hidden;
+  background:linear-gradient(180deg,#fff,#fff); 
+  display:block;
+ }
+.card-media img{
+   width:100%; 
+   height:100%; 
+   object-fit:cover; 
+   display:block; 
+   transform-origin:center; 
+   transition: transform 420ms ease; 
+  }
+.menu-card:hover .card-media img{ 
+  transform: scale(1.04); 
+}
+.card-body{ 
+  padding:12px;
+  display:flex; 
+  flex-direction:column;
+  gap:8px; 
+  flex:1; 
+}
+.title-row{
+   display:flex; 
+   align-items:flex-start; 
+   justify-content:space-between;
+   gap:12px; 
+  }
+.title-row h3{
+   margin:0; 
+   font-size:15px;
+   line-height:1.2;
+   }
+.price{ 
+  font-weight:700;
+  color:#0f172a; 
+  font-size:15px;
+}
+.muted{ 
+  color:var(--muted);
+  font-size:12px; 
+}
+.tags{ 
+  display:flex; 
+  gap:8px; 
+  flex-wrap:wrap;
+  margin-top:6px; 
+}
+.tag{ 
+  font-size:11px; 
+  padding:4px 8px; 
+  border-radius:999px; 
+  background:rgba(255,107,53,0.08); 
+  color:var(--primary); 
+  border:1px solid rgba(255,107,53,0.06); 
+}
+.card-actions{ 
+  display:flex; 
+  gap:6px; 
+  align-items:center; 
+  margin-top:auto; 
+}
+.primary-btn{
+   flex:1;
+   background: linear-gradient(90deg,var(--primary),var(--primary-600)); 
+   color:#fff; 
+   border:0; 
+   padding:10px 12px; 
+   border-radius:10px; 
+   cursor:pointer;
+   font-weight:700; 
+   box-shadow: 0 8px 28px rgba(230,83,37,0.10); 
+   transition: transform var(--transition); 
+  }
+.primary-btn:active{ 
+  transform: translateY(1px) scale(.996);
+ }
+.secondary-btn{ 
+  background:transparent; 
+  border:1px solid rgba(15,23,42,0.06);
+  padding:10px 12px; 
+  border-radius:10px; 
+  cursor:pointer; 
+  color:var(--muted); 
+}
+.badge-veg {
+ background: linear-gradient(90deg,#e6ffed,#d0f6db); 
+ color:#0f7a3a; 
+ padding:6px 8px; 
+ border-radius:999px; 
+ font-weight:700; 
+ font-size:12px; 
+ border:1px solid rgba(15,122,58,0.06); 
+}
+.badge-nonveg { 
+  background: linear-gradient(90deg,#fff1f0,#ffe5e0); 
+  color:#c03b2b; 
+  padding:6px 8px;
+  border-radius:999px; 
+  font-weight:700; 
+  font-size:12px; 
+  border:1px solid rgba(192,59,43,0.06); 
+}
+.cart-drawer{ 
+  position:fixed; 
+  right:18px; 
+  bottom:18px; 
+  width:360px; 
+  max-width:92%; 
+  background:var(--card-bg); 
+  border-radius:14px; 
+  box-shadow:var(--shadow-strong); 
+  overflow:hidden; 
+  transform: translateY(12px); 
+  opacity:0; 
+  pointer-events:none; 
+  transition: transform 280ms ease, opacity 240ms ease; 
+}
+.cart-drawer.open{
+   transform: translateY(0); 
+   opacity:1; 
+   pointer-events:auto; 
+  }
+.cart-head{ 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  padding:12px 14px; 
+  border-bottom:1px solid rgba(2,6,23,0.04);
+ }
+.cart-body{ 
+  padding:12px; 
+  max-height:48vh; 
+  overflow:auto; 
+}
+.cart-item{ 
+  display:flex; 
+  gap:12px; 
+  align-items:center; 
+  padding:8px 0; 
+  border-bottom:1px dashed rgba(2,6,23,0.04); 
+}
+.cart-item img{ 
+  width:72px; 
+  height:52px; 
+  object-fit:cover; 
+  border-radius:8px; 
+}
+.qty-controls{ 
+  display:flex; 
+  gap:8px; 
+  align-items:center; 
+}
+.cart-footer{ 
+  padding:12px; 
+  border-top:1px solid rgba(2,6,23,0.04); 
+  display:flex; 
+  flex-direction:column;
+  gap:8px; 
+}
+.checkout-btn{ 
+  background: linear-gradient(90deg,var(--primary),var(--primary-600)); 
+  color:#fff; 
+  border:0; 
+  padding:10px; 
+  border-radius:10px; 
+  cursor:pointer; 
+  font-weight:800; 
+}
+.modal-backdrop{ 
+  position:fixed; 
+  inset:0; 
+  display:none;
+  align-items:center; 
+  justify-content:center; 
+  padding:20px; 
+  z-index:60; 
+  background: linear-gradient(180deg, rgba(2,6,23,0.4), rgba(2,6,23,0.5)); }
+.modal-backdrop.open{
+   display:flex;
+   }
+.modal{ 
+  width:100%; 
+  max-width:760px; 
+  background:var(--card-bg); 
+  border-radius:14px; 
+  padding:18px; 
+  box-shadow: var(--shadow-strong); 
+  max-height:92vh; 
+  overflow:auto; 
+}
+.modal h3{ 
+  margin:0 0 8px 0; 
+}
+.form-row input, .form-row textarea, select, .modal input, .modal textarea{
+   width:100%; 
+   padding:10px; 
+   border-radius:8px; 
+   border:1px solid rgba(2,6,23,0.06); 
+   font-size:14px; 
+   box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); 
+  }
+.small{ 
+  font-size:13px; 
+  color:var(--muted);
+ }
+.menu-card { 
+  opacity:0; 
+  transform: translateY(8px); 
+  animation: cardIn .42s ease forwards; 
+}
+@keyframes cardIn {
+   to { opacity:1; transform:translateY(0); } }
+button:focus, input:focus, select:focus, textarea:focus {
+   outline: 3px solid rgba(255,107,53,0.14); 
+   outline-offset:3px; 
+  }
+footer{ 
+  margin-top:26px; 
+  text-align:center; 
+  color:var(--muted); 
+  font-size:13px; 
+  padding-bottom:18px;
+ }
+@media (max-width:420px){
+  .topbar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    padding:12px}
+  .search-wrap{
+    min-width:unset; 
+    width:100%}
+  .brand h1{
+    font-size:16px
+  }
+  .cart-drawer{ 
+    right:12px; 
+    left:12px; 
+    bottom:12px; 
+    width:auto; }
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <img src="../beta/assets/img/logo.png" alt="Foodnest logo"  />
+      </div>
+
+      <div class="actions" role="navigation" aria-label="search and cart">
+        <div class="search-wrap" title="Search foods">
+          <i class="fa fa-search" style="color:#677085;font-size:14px"></i>
+          <input id="searchInput" type="search" placeholder="Search dishes or ingredients..." aria-label="Search dishes">
+        </div>
+
+        <button id="cartToggle" class="cart-btn" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-shopping-cart"></i>
+          <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="filters" role="region" aria-label="Filters">
+      <div class="category-buttons" role="tablist" aria-label="Categories">
+        <button class="btn active" data-cat="all">All</button>
+        <button class="btn" data-cat="appetizer">Appetizers</button>
+        <button class="btn" data-cat="main">Mains</button>
+        <button class="btn" data-cat="biryani">Biryani</button>
+        <button class="btn" data-cat="chinese">Chinese</button>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <div class="filters-right">
+        <div class="small">Dietary:</div>
+        <div class="checkboxes" id="dietFilters">
+          <label><input type="checkbox" value="veg"> Veg</label>
+          <label><input type="checkbox" value="vegan"> Vegan</label>
+          <label><input type="checkbox" value="fast-food"> Fast Food</label>
+          <label><input type="checkbox" value="gluten-free"> Gluten-free</label>
+          <label><input type="checkbox" value="paneer"> Paneer</label>
+          <label><input type="checkbox" value="mushroom"> Mushroom</label>
+          <label><input type="checkbox" value="chicken"> Chicken</label>
+          <label><input type="checkbox" value="nonveg"> Non-Veg</label>
+          <label><input type="checkbox" value="biryani"> Biryani</label>
+          <label><input type="checkbox" value="chinese"> Chinese</label>
+        </div>
+      </div>
+    </div>
+
+    <section class="menu-section" id="section-appetizers">
+      <h2>Appetizers</h2>
+      <div class="menu-grid" id="appetizers"></div>
+    </section>
+
+    <section class="menu-section" id="section-mains">
+      <h2>Mains</h2>
+      <div class="menu-grid" id="mains"></div>
+    </section>
+
+    <section class="menu-section" id="section-biryani">
+      <h2>Biryani</h2>
+      <div class="menu-grid" id="biryani"></div>
+    </section>
+
+    <section class="menu-section" id="section-chinese">
+      <h2>Chinese</h2>
+      <div class="menu-grid" id="chinese"></div>
+    </section>
+
+    <footer>&169,All Rights Reserved</footer>
+  </div>
+
+  <div id="cartDrawer" class="cart-drawer" role="dialog" aria-label="Cart">
+    <div class="cart-head">
+      <div><strong>Your cart</strong> <div class="small" id="cartItemsSummary">No items yet</div></div>
+      <button id="closeCart" class="secondary-btn" aria-label="Close cart"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="small">Total</div>
+        <div style="font-weight:800" id="cartTotal">₹0</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button id="checkoutBtn" class="checkout-btn" style="flex:1">Checkout</button>
+        <button id="clearCart" class="secondary-btn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Modal">
+      <button id="modalClose" style="float:right" class="secondary-btn"><i class="fa fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+
+<script>
+const appetizerNames = [
+  'Crispy Samosa','Paneer Tikka','Stuffed Mushrooms','Veg Spring Roll','Aloo Chaat','Hara Bhara Kabab','Paneer Pakora','Corn Chaat','Masala Fries',
+  'Cheese Garlic Bread','Paneer 65','Crispy Babycorn','Spicy Potato Wedges','Cucumber Canapes','Crispy Spinach Fritters'
+];
+
+const mainNames = [
+  'Paneer Butter Masala','Butter Chicken','Kadai Paneer','Chole Bhature','Dum Aloo','Grilled Chicken','Palak Paneer','Paneer Lababdar',
+  'Mushroom Curry','Veg Pulao','Dal Makhani','Aloo Gobi','Malai Kofta','Chicken Korma','Methi Malai Paneer','Tandoori Chicken',
+  'Fish Curry','Prawn Masala','Egg Curry','Mixed Vegetable Kurma','Schezwan Noodles','Hakka Noodles'
+];
+
+const biryaniNames = [
+  'Chicken Biryani','Mutton Biryani','Paneer Biryani','Veg Dum Biryani','Egg Biryani','Hyderabadi Biryani','Shrimp Biryani','Fish Biryani',
+  'Lucknowi Biryani','Kolkata Biryani'
+];
+
+const chineseNames = [
+  'Veg Manchurian','Chicken Manchurian','Schezwan Chicken','Chilli Paneer','Gobi Manchurian','Honey Chilli Potato','Veg Fried Rice',
+  'Egg Fried Rice','Chicken Fried Rice','Schezwan Fried Rice','Spring Rolls (Chinese)','Hot Garlic Noodles','Veg Chow Mein','Chicken Chow Mein',
+  'Babycorn Manchurian','Paneer Schezwan','Schezwan Noodles (Spicy)','Hot & Sour Soup','Veg Sweet Corn Soup','Chicken Clear Soup'
+];
+
+const adjectives = ['Spicy','Smoky','Classic','Herbed','Tangy','Crispy','Sizzling','Butter','Garlic','Honey','Tandoori','Pepper','Saffron','Royal','Street-Style','Chef Special'];
+
+const commonAddons = ['salad','curd','ketchup','tissue','extra-spoon','raita','pickles','papad'];
+
+const dishImages = {
+      'Crispy Samosa': "../beta/assets/img/crispy-samosa.jpeg",
+      'Paneer Tikka': '../beta/assets/img/paneer tikka.jpg',
+      'Stuffed Mushrooms': '../beta/assets/img/stuffed mushroom.jpg',
+      'Veg Spring Roll': '../beta/assets/img/butterspringroll.webp',
+      'Aloo Chaat': '../beta/assets/img/pepperaloochat.webp',
+      'Hara Bhara Kabab': '../beta/assets/img/harabharakabab.avif',
+      'Paneer Pakora': '../beta/assets/img/paneerpakoda.webp',
+      'Corn Chaat': '../beta/assets/img/specialcornchat.jpeg',
+      'Masala Fries': '../beta/assets/img/masala-fries.avif',
+      'Cheese Garlic Bread': '../beta/assets/img/cheese-garlic-bread.avif',
+      'Paneer 65': '../beta/assets/img/paneer-65.webp',
+      'Crispy Babycorn': '../beta/assets/img/crispy-babycorn.webp',
+      'Spicy Potato Wedges': '../beta/assets/img/spicy-potato-wedges.avif',
+      'Cucumber Canapes': '../beta/assets/img/cucumber-canapes.avif',
+      'Crispy Spinach Fritters': '../beta/assets/img/spinach-fritter.webp',
+      'Paneer Butter Masala': '../beta/assets/img/Paneer Butter Masala.jpg',
+      'Butter Chicken': '../beta/assets/img/butter chicken.jpg',
+      'Kadai Paneer': '../beta/assets/img/Kadai paneer.jpg',
+      'Chole Bhature': '../beta/assets/img/chhole bhature.jpg',
+      'Dum Aloo': '../beta/assets/img/dum-aloo.webp',
+      'Grilled Chicken': '../beta/assets/img/Grilled chicken.jpg',
+      'Palak Paneer': '../beta/assets/img/palak paneer.jpg',
+      'Paneer Lababdar': '../beta/assets/img/Paneer lababdar.jpg',
+      'Mushroom Curry': '../beta/assets/img/mushroom curry.jpg',
+      'Veg Pulao': '../beta/assets/img/veg pulao.jpg',
+      'Dal Makhani': '../beta/assets/img/dal makhani.jpg',
+      'Aloo Gobi': '../beta/assets/img/aloo gobhi.jpg',
+      'Malai Kofta': '../beta/assets/img/malai-kofta.webp',
+      'Chicken Korma': '../beta/assets/img/chicken korma.jpg',
+      'Methi Malai Paneer': '../beta/assets/img/methi-malai-paneer.webp',
+      'Tandoori Chicken': '../beta/assets/img/tandoori-chicken.avif',
+      'Fish Curry': '../beta/assets/img/fish-curry.avif',
+      'Prawn Masala': '../beta/assets/img/prawn-masala.webp',
+      'Egg Curry': '../beta/assets/img/egg-curry.avif',
+      'Mixed Vegetable Kurma': '../beta/assets/img/mixed veg curry.jpg',
+      'Schezwan Noodles': '../beta/assets/img/schezwan-noodles.webp',
+      'Hakka Noodles': '../beta/assets/img/hakka-noodles.webp',
+      'Chicken Biryani': '../beta/assets/img/chicken biryani.jpg',
+      'Mutton Biryani': '../beta/assets/img/mutton biryani.jpg',
+      'Paneer Biryani': '../beta/assets/img/paneer biryani.jpg',
+      'Veg Dum Biryani': '../beta/assets/img/vegetable dum biryani.jpg',
+      'Egg Biryani': '../beta/assets/img/egg biryani.jpg',
+      'Hyderabadi Biryani': '../beta/assets/img/Hyderabadi biryani.jpeg',
+      'Shrimp Biryani': '../beta/assets/img/shrimp biryani.jpg',
+      'Fish Biryani': '../beta/assets/img/fish biryani.jpg',
+      'Lucknowi Biryani': '../beta/assets/img/lucknowi-biryani.webp',
+      'Kolkata Biryani': '../beta/assets/img/kolkata-biryani.webp',
+      'Veg Manchurian': '../beta/assets/img/veg manchurian.jpg',
+      'Chicken Manchurian': '../beta/assets/img/chicken manchurian.jpg',
+      'Schezwan Chicken': '../beta/assets/img/schezwan-chicken.webp',
+      'Chilli Paneer': '../beta/assets/img/chilli-paneer.avif',
+      'Gobi Manchurian': '../beta/assets/img/gobi-manchurian.webp',
+      'Honey Chilli Potato': '../beta/assets/img/honey-chilli-potato.webp',
+      'Veg Fried Rice': '../beta/assets/img/veg pulao.jpg',
+      'Egg Fried Rice': '../beta/assets/img/egg-fried-rice.webp',
+      'Chicken Fried Rice':'../beta/assets/img/chicken-fried-rice.avif',
+      'Schezwan Fried Rice':'../beta/assets/img/schezwan-fried-rice.webp',
+      'Spring Rolls (Chinese)':'../beta/assets/img/butterspringroll.webp',
+      'Hot Garlic Noodles': '../beta/assets/img/garlic-noodles.avif',
+      'Veg Chow Mein': '../beta/assets/img/veg-noodles.webp',
+      'Chicken Chow Mein': '../beta/assets/img/chicken-noodles.webp',
+      'Babycorn Manchurian': '../beta/assets/img/babycorn-manchurian.webp',
+      'Paneer Schezwan': '../beta/assets/img/paneer-schezwan.webp',
+      'Schezwan Noodles (Spicy)': '../beta/assets/img/schezwan-noodles-spicy.jpg',
+      'Hot & Sour Soup': '../beta/assets/img/hot-and-sour-soup.jpg',
+      'Veg Sweet Corn Soup': '../beta/assets/img/veg-sweet-corn-soup.jpg',
+      'Chicken Clear Soup': '../beta/assets/img/chicken-clear-soup.jpg',
+    };
+
+    function uniqueName(base, idx){
+  const adj = adjectives[idx % adjectives.length];
+  return `${adj} ${base}`;
+}
+
+
+function generateRecipe(name, category){
+  const ingredients = [
+    `${category === 'biryani' ? 'Basmati rice (2 cups)' : 'Main ingredient 250g'}`,
+    'Salt to taste',
+    'Turmeric, Red chilli powder, Garam masala',
+    'Onion, Tomato, Ginger-garlic paste',
+    'Fresh coriander'
+  ];
+  const steps = [
+    'Prepare and clean the main ingredient.',
+    'Marinate with spices for 15-30 minutes.',
+    'Heat oil in a pan and saute onions till golden.',
+    'Add tomatoes and cook to make a gravy.',
+    'Add main ingredient and cook until done.',
+    'Garnish with coriander and serve hot.'
+  ];
+  return {
+    time: (category==='biryani')? '45-60 mins' : '15-35 mins',
+    servings: '2-3',
+    ingredients,
+    steps
+  };
+}
+
+const TARGET = 120;
+const dishes = [];
+let id = 1;
+
+function pushFromList(list, category){
+  for(let i=0;i<list.length && id<=TARGET;i++){
+    const variantCount = 2; 
+    for(let v=0; v<variantCount && id<=TARGET; v++){
+      const base = list[i];
+      const name = uniqueName(base, id + v); // avoids numeric suffixes
+      const query = encodeURIComponent((base.split(' ')[0]) + ',food');
+      const img = dishImages[base] || `https://source.unsplash.com/600x420/?${query}`;
+      const lower = name.toLowerCase();
+      const tags = [];
+      if(lower.includes('paneer')) tags.push('paneer','veg');
+      if(lower.includes('veg') || lower.includes('vegetable') || lower.includes('salad') || lower.includes('dal') ) tags.push('veg');
+      if(lower.includes('vegan') || lower.includes('vegan smoothie')) tags.push('vegan');
+      if(lower.includes('chicken')||lower.includes('mutton')||lower.includes('fish')||lower.includes('shrimp')||lower.includes('egg')) tags.push('nonveg', lower.includes('chicken') ? 'chicken' : 'meat');
+      if(lower.includes('mushroom')) tags.push('mushroom','veg');
+      if(category==='biryani') tags.push('biryani');
+      if(lower.includes('fries')||lower.includes('burger')||lower.includes('pizza')||lower.includes('noodles')) tags.push('fast-food');
+      if(category === 'chinese') tags.push('chinese');
+      const price = Math.floor(100 + Math.random()*450);
+      const addons = [];
+      if(Math.random() > 0.3) addons.push('salad');
+      if(Math.random() > 0.5) addons.push('ketchup');
+      if(Math.random() > 0.6) addons.push('curd');
+      if(Math.random() > 0.8) addons.push('tissue');
+      if(Math.random() > 0.85) addons.push('raita');
+      if(addons.length===0) addons.push('tissue');
+      const recipe = generateRecipe(name, category);
+      dishes.push({
+        id: 'd' + id,
+        name, category, img, tags: Array.from(new Set(tags)),
+        price, addons: Array.from(new Set(addons)),
+        recipe
+      });
+      id++;
+    }
+  }
+}
+
+while(id <= TARGET){
+  pushFromList(appetizerNames, 'appetizer');
+  if(id>TARGET) break;
+  pushFromList(mainNames, 'main');
+  if(id>TARGET) break;
+  pushFromList(biryaniNames, 'biryani');
+  if(id>TARGET) break;
+  pushFromList(chineseNames, 'chinese');
+}
+
+if(dishes.length < TARGET){
+  let i = 0;
+  while(dishes.length < TARGET){
+    const base = mainNames[i % mainNames.length];
+    dishes.push({
+      id: 'd' + id,
+      name: uniqueName(base, id),
+      category: 'main',
+      img: `../beta/assets/img/${base.toLowerCase().replace(/ /g, '-')}.jpg`,
+      tags: ['veg'],
+      price: Math.floor(120 + Math.random()*400),
+      addons: ['tissue'],
+      recipe: generateRecipe(base, 'main')
+    });
+    id++; i++;
+  }
+}
+
+function createCard(d){
+  const el = document.createElement('article');
+  el.className = 'menu-card';
+  el.dataset.cat = d.category;
+  el.dataset.tags = d.tags.join(',');
+  el.dataset.addons = d.addons.join(',');
+  el.dataset.price = d.price;
+  el.dataset.name = d.name;
+  el.dataset.recipe = JSON.stringify(d.recipe);
+  el.innerHTML = `
+    <div class="card-media"><img loading="lazy" src="${d.img}" alt="${d.name}"></div>
+    <div class="card-body">
+      <div class="title-row"><h3>${d.name}</h3><div class="price">₹${d.price}</div></div>
+      <div class="muted">${d.tags.slice(0,3).join(', ')} • ${d.category}</div>
+      <div class="tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-actions">
+        <button class="secondary-btn recipe-btn" data-id="${d.id}"><i class="fa fa-book"></i> Recipe</button>
+        <button class="primary-btn add-cart" data-name="${d.name}" data-price="${d.price}" data-img="${d.img}"><i class="fa fa-cart-plus"></i> Add to cart</button>
+        <button class="secondary-btn buy-now" data-name="${d.name}" data-price="${d.price}" data-img="${d.img}" data-id="${d.id}"><i class="fa fa-bolt"></i> Buy Now</button>
+      </div>
+    </div>
+  `;
+  return el;
+}
+const sectionsDom = {
+  appetizer: document.getElementById('appetizers'),
+  main: document.getElementById('mains'),
+  biryani: document.getElementById('biryani'),
+  chinese: document.getElementById('chinese')
+};
+
+dishes.forEach(d => {
+  const card = createCard(d);
+  const container = sectionsDom[d.category] || document.getElementById('appetizers');
+  container.appendChild(card);
+});
+
+const cart = {
+  items: [],
+  add(item){ const ex = this.items.find(i=>i.name===item.name); if(ex){ ex.qty += item.qty || 1; } else { this.items.push({...item, qty: item.qty || 1}); } this.save(); },
+  remove(name){ this.items = this.items.filter(i=>i.name!==name); this.save(); },
+  changeQty(name, qty){ const it = this.items.find(i=>i.name===name); if(!it) return; it.qty = qty; if(it.qty <= 0) this.remove(name); this.save(); },
+  clear(){ this.items = []; this.save(); },
+  total(){ return this.items.reduce((s,i)=>s + i.price * i.qty, 0); },
+  count(){ return this.items.reduce((s,i)=>s + i.qty, 0); },
+  save(){ localStorage.setItem('fn_cart', JSON.stringify(this.items)); renderCart(); },
+  load(){ const data = localStorage.getItem('fn_cart'); if(data) this.items = JSON.parse(data); renderCart(); }
+};
+
+function formatRupee(n){ return '₹' + (Math.round(n)); }
+
+const cartToggle = document.getElementById('cartToggle');
+const cartDrawer = document.getElementById('cartDrawer');
+const closeCart = document.getElementById('closeCart');
+const cartBody = document.getElementById('cartBody');
+const cartCount = document.getElementById('cartCount');
+const cartTotal = document.getElementById('cartTotal');
+const cartItemsSummary = document.getElementById('cartItemsSummary');
+const clearCartBtn = document.getElementById('clearCart');
+const checkoutBtn = document.getElementById('checkoutBtn');
+
+cart.load();
+
+cartToggle.addEventListener('click', () => {
+  const open = cartDrawer.classList.toggle('open');
+  cartToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+closeCart.addEventListener('click', ()=> cartDrawer.classList.remove('open'));
+
+function renderCart(){
+  cartBody.innerHTML = '';
+  if(cart.items.length === 0){
+    cartBody.innerHTML = '<div class="small muted">Your cart is empty. Add delicious food!</div>';
+  } else {
+    cart.items.forEach(it=>{
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.innerHTML = `
+        <img src="${it.img || 'https://via.placeholder.com/120'}" alt="${it.name}">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>${it.name}</strong><div class="small muted">₹${it.price} each</div></div>
+            <div class="small">₹${it.price * it.qty}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div class="qty-controls">
+              <button class="secondary-btn" data-action="dec" data-name="${it.name}">-</button>
+              <div style="padding:6px 10px;border-radius:8px;background:#f5f5f5">${it.qty}</div>
+              <button class="secondary-btn" data-action="inc" data-name="${it.name}">+</button>
+            </div>
+            <button class="secondary-btn" data-action="remove" data-name="${it.name}">Remove</button>
+          </div>
+        </div>
+      `;
+      cartBody.appendChild(el);
+    });
+  }
+  cartCount.innerText = cart.count();
+  cartTotal.innerText = formatRupee(cart.total());
+  cartItemsSummary.innerText = cart.items.length ? `${cart.count()} items` : 'No items yet';
+}
+
+cartBody.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const action = btn.dataset.action;
+  const name = btn.dataset.name;
+  if(action === 'inc') cart.changeQty(name, (cart.items.find(i=>i.name===name).qty + 1));
+  if(action === 'dec') cart.changeQty(name, (cart.items.find(i=>i.name===name).qty - 1));
+  if(action === 'remove') cart.remove(name);
+});
+
+clearCartBtn.addEventListener('click', ()=>{ cart.clear(); });
+
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(html){
+  modalContent.innerHTML = html;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalContent.innerHTML = ''; }
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+document.body.addEventListener('click', (e)=>{
+  const r = e.target.closest('.recipe-btn');
+  if(r){
+    const card = r.closest('.menu-card');
+    if(!card) return;
+    const name = card.dataset.name;
+    const recipe = JSON.parse(card.dataset.recipe || '{}');
+    const addons = (card.dataset.addons || '').split(',').filter(Boolean);
+    let html = `<h3>Recipe — ${name}</h3>`;
+    html += `<div class="small muted">Time: ${recipe.time} • Serves: ${recipe.servings}</div>`;
+    html += `<h4 style="margin-top:12px">Ingredients</h4>`;
+    html += `<ul>${recipe.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    html += `<h4>Steps</h4><ol>${recipe.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+    if(addons.length){
+      html += `<h4 style="margin-top:12px">Available Add-ons</h4><div class="addon-list">${addons.map(a=>`<label>${a}</label>`).join('')}</div>`;
+    }
+    html += `<div style="display:flex;gap:8px;margin-top:14px"><button class="primary-btn add-cart" data-name="${name}" data-price="${card.dataset.price}" data-img="${card.querySelector('img').src}">Add to cart</button><button class="secondary-btn buy-now" data-name="${name}" data-price="${card.dataset.price}" data-img="${card.querySelector('img').src}" data-id="${card.dataset.id}">Buy Now</button></div>`;
+    openModal(html);
+  }
+});
+
+let tempOrder = [];
+
+function openBuyModalWithItem(itemCard){
+  let item;
+  if(itemCard instanceof Element){
+    item = {
+      name: itemCard.dataset.name,
+      price: Number(itemCard.dataset.price),
+      img: itemCard.querySelector('img')?.src || '',
+      id: itemCard.dataset.id,
+      addons: (itemCard.dataset.addons || '').split(',').filter(Boolean)
+    };
+  } else item = itemCard;
+  tempOrder = [];
+  addToTempOrder(item, 1);
+  renderBuyModal();
+}
+
+function addToTempOrder(item, qty){
+  const existing = tempOrder.find(i=>i.name===item.name);
+  if(existing){ existing.qty += qty; }
+  else { tempOrder.push({name:item.name, price: item.price, img:item.img, qty: qty || 1, addons: item.addons || []}); }
+  renderBuyModal();
+}
+function removeFromTemp(name){ tempOrder = tempOrder.filter(i=>i.name !== name); renderBuyModal(); }
+function changeTempQty(name, qty){ const it = tempOrder.find(i=>i.name===name); if(!it) return; it.qty = qty; if(it.qty <= 0) removeFromTemp(name); renderBuyModal(); }
+
+function renderBuyModal(){
+  const addonSet = new Set();
+  tempOrder.forEach(i => (i.addons || []).forEach(a => addonSet.add(a)));
+  const addons = Array.from(addonSet);
+
+  let html = `<h3>Buy Now — Order Builder</h3>`;
+  html += `<div class="small muted">Add items, set quantities and pick add-ons below.</div>`;
+
+  html += `<div style="margin-top:12px"><strong>Items</strong>`;
+  if(tempOrder.length === 0) html += `<div class="small muted" style="margin-top:8px">No items selected. Use 'Add another item' below.</div>`;
+  else {
+    html += `<div class="order-list">`;
+    tempOrder.forEach(it=>{
+      html += `<div class="order-line" style="display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:8px;background:#fbfbff;margin-top:8px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <img src="${it.img}" style="width:56px;height:40px;object-fit:cover;border-radius:6px" alt="${it.name}">
+          <div><strong>${it.name}</strong><div class="small muted">₹${it.price} each</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="secondary-btn" data-action="dec-temp" data-name="${it.name}">-</button>
+          <div style="padding:6px 10px;border-radius:8px;background:#f5f5f5">${it.qty}</div>
+          <button class="secondary-btn" data-action="inc-temp" data-name="${it.name}">+</button>
+          <button class="secondary-btn" data-action="remove-temp" data-name="${it.name}">Remove</button>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+    <select id="addItemSelect" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+      <option value="">Add another item…</option>
+      ${dishes.map(d=>`<option value="${encodeURIComponent(d.name)}" data-price="${d.price}" data-img="${d.img}" data-id="${d.id}" data-addons="${d.addons.join(',')}">${d.name} • ₹${d.price}</option>`).join('')}
+    </select>
+    <input id="addItemQty" type="number" min="1" value="1" style="width:80px;padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+    <button id="addItemBtn" class="btn">+ Add</button>
+  </div>`;
+
+  if(addons.length){
+    html += `<h4 style="margin-top:12px">Available Add-ons</h4>`;
+    html += `<div class="addon-list" style="display:flex;gap:8px;flex-wrap:wrap">`;
+    addons.forEach(a=>{
+      html += `<label style="background:#fff;padding:8px;border-radius:8px;border:1px solid #eee;display:flex;align-items:center;gap:8px"><input type="checkbox" name="addon" value="${a}"> ${a}</label>`;
+    });
+    html += `</div>`;
+  }
+
+  const subtotal = tempOrder.reduce((s,i)=>s + i.price * i.qty, 0);
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div class="small">Subtotal</div><div style="font-weight:800" id="modalSubtotal">${formatRupee(subtotal)}</div></div>`;
+
+  html += `<form id="modalOrderForm" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+    <input id="custName" type="text" placeholder="Full name" required>
+    <input id="custPhone" type="tel" placeholder="Phone number" required>
+    <textarea id="custAddress" placeholder="Delivery address" rows="2" required></textarea>
+    <div style="display:flex;gap:8px">
+      <select id="paymentMethod" required style="flex:1"><option value="">Payment</option><option value="cash">Cash on Delivery</option><option value="upi">UPI</option><option value="card">Card</option></select>
+      <button id="placeOrderBtn" class="checkout-btn" style="flex:0 0 140px">Place order</button>
+    </div>
+  </form>`;
+
+  openModal(html);
+
+  document.getElementById('addItemBtn').addEventListener('click', ()=>{
+    const sel = document.getElementById('addItemSelect');
+    const v = sel.value;
+    if(!v) return alert('Choose an item to add.');
+    const opt = sel.selectedOptions[0];
+    const name = decodeURIComponent(v);
+    const price = Number(opt.dataset.price);
+    const img = opt.dataset.img;
+    const addQty = Math.max(1, Number(document.getElementById('addItemQty').value || 1));
+    addToTempOrder({name, price, img, addons: (opt.dataset.addons||'').split(',').filter(Boolean)}, addQty);
+  });
+
+  modalContent.querySelectorAll('[data-action="inc-temp"]').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const name = btn.dataset.name;
+      const it = tempOrder.find(x=>x.name===name);
+      if(it) changeTempQty(name, it.qty + 1);
+    });
+  });
+  modalContent.querySelectorAll('[data-action="dec-temp"]').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const name = btn.dataset.name;
+      const it = tempOrder.find(x=>x.name===name);
+      if(it) changeTempQty(name, it.qty - 1);
+    });
+  });
+  modalContent.querySelectorAll('[data-action="remove-temp"]').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      removeFromTemp(btn.dataset.name);
+    });
+  });
+
+  document.getElementById('modalOrderForm').addEventListener('submit', (ev)=>{
+    ev.preventDefault();
+    if(tempOrder.length === 0) return alert('Add at least one item to order.');
+    const addonChecked = Array.from(document.querySelectorAll('input[name="addon"]:checked')).map(i=>i.value);
+    const finalOrder = tempOrder.map(i=>{
+      const allowed = (i.addons || []);
+      const selectedForDish = addonChecked.filter(a => allowed.includes(a));
+      return {...i, selectedAddons: selectedForDish};
+    });
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const payment = document.getElementById('paymentMethod').value;
+    const subtotal = finalOrder.reduce((s,i)=>s + i.price * i.qty, 0);
+    let addonsSummary = finalOrder.map(f => `${f.name}: ${f.selectedAddons.join(', ') || 'no extras'}`).join('\n');
+    const confirmMsg = `Place order for ${name}?\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}\n\nItems:\n${finalOrder.map(i=>`${i.name} x${i.qty} — ₹${i.price*i.qty}`).join('\n')}\n\nAdd-ons:\n${addonsSummary}\n\nSubtotal: ${formatRupee(subtotal)}`;
+    if(confirm(confirmMsg)){
+      alert('Order placed! Thank you. You will receive confirmation shortly.');
+      tempOrder = [];
+      closeModal();
+      cart.clear();
+    }
+  });
+}
+
+document.body.addEventListener('click', (e)=>{
+  const buyBtn = e.target.closest('.buy-now');
+  if(buyBtn){
+    const card = buyBtn.closest('.menu-card');
+    if(!card) return;
+    openBuyModalWithItem(card);
+    return;
+  }
+  const addBtn = e.target.closest('.add-cart');
+  if(addBtn){
+    const name = addBtn.dataset.name;
+    const price = Number(addBtn.dataset.price);
+    const img = addBtn.dataset.img;
+    cart.add({name, price, img, qty:1});
+    cartCount.classList.add('bounce');
+    setTimeout(()=> cartCount.classList.remove('bounce'), 520);
+    addBtn.innerText = 'Added';
+    setTimeout(()=> addBtn.innerHTML = '<i class="fa fa-cart-plus"></i> Add to cart', 900);
+    return;
+  }
+  const recipeInModal = e.target.closest('.recipe-modal-add');
+  if(recipeInModal){
+  }
+});
+
+checkoutBtn.addEventListener('click', ()=>{
+  if(cart.items.length === 0){ alert('Your cart is empty. Add items before checking out.'); return; }
+  tempOrder = cart.items.map(i=>({name:i.name, price:i.price, img:i.img, qty:i.qty, addons: []}));
+  tempOrder.forEach(it=>{
+    const dd = dishes.find(d=>d.name === it.name);
+    if(dd) it.addons = dd.addons || [];
+  });
+  renderBuyModal();
+});
+
+const searchInput = document.getElementById('searchInput');
+const categoryButtons = document.querySelectorAll('.category-buttons .btn');
+const dietChecks = document.querySelectorAll('#dietFilters input[type="checkbox"]');
+let activeCategory = 'all';
+let activeDietFilters = new Set();
+
+categoryButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    categoryButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    applyFilters();
+  });
+});
+dietChecks.forEach(cb=>{
+  cb.addEventListener('change', ()=>{
+    activeDietFilters = new Set(Array.from(dietChecks).filter(i=>i.checked).map(i=>i.value));
+    applyFilters();
+  });
+});
+searchInput.addEventListener('input', ()=> applyFilters());
+
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  const cards = document.querySelectorAll('article.menu-card');
+  cards.forEach(card=>{
+    const name = (card.querySelector('h3')?.innerText || '').toLowerCase();
+    const desc = (card.querySelector('.muted')?.innerText || '').toLowerCase();
+    const tags = (card.dataset.tags || '').split(',').map(t=>t.trim()).filter(Boolean);
+    const cat = card.dataset.cat;
+    let catOk = (activeCategory === 'all') || (activeCategory === cat);
+    let dietOk = true;
+    if(activeDietFilters.size){
+      dietOk = Array.from(activeDietFilters).every(f => tags.includes(f));
+    }
+    let searchOk = !q || name.includes(q) || desc.includes(q) || tags.join(' ').includes(q);
+    const show = catOk && dietOk && searchOk;
+    card.style.display = show ? 'flex' : 'none';
+  });
+}
+
+renderCart();
+applyFilters();
+  </script>
+</body>
+</html>
